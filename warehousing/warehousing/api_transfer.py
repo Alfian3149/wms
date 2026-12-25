@@ -22,6 +22,10 @@ def transfer_submit_to_qad(details):
     
     details = []
     for data in doc.warehouse_task_detail:
+		request_number = ""
+		if doc.task_type == "Picking" : 
+			 request_number = frappe.db.get_value("Item Picklist Summary",  {'child_name': data.others_link}, 'request_number')
+			
         effDate = str(getdate(nowdate()))
         if data.execution_time: 
             effDate = str(getdate(data.execution_time))
@@ -31,6 +35,7 @@ def transfer_submit_to_qad(details):
             "qty":data.qty_confirmation,
             "effDate":effDate,
             "rmks":data.name,
+			"nbr": request_number,
             "siteFrom":default_site,
             "locFrom":data.locationsource,
             "lotserFrom":data.lotserial,
