@@ -195,7 +195,7 @@ def bulk_insert_inventory(data, spesify_prod_line=None):
             item['ttprod_line'],
             item['ttloc'],
             item['ttstatus'],
-            getdate(expire_date) if expire_date else None,
+            expire_date if expire_date else None,
             part[1] if part else None,
             part[0] if part else 0,
         ))
