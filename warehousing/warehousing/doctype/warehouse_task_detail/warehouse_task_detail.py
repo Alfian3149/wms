@@ -18,11 +18,18 @@ class WarehouseTaskDetail(Document):
 		if self.execution_time: 
 			effDate = str(getdate(self.execution_time))
 
+		request_number = ""
+		if self.parent:
+			task_type = frappe.db.get_value("Warehouse Task", self.parent, "task_type")
+			if task_type == "Picking":
+				request_number = frappe.db.get_value("Item Picklist Summary", {'child_name': self.others_link}, "request_number")
+
 		details.append({
 			"ptPart":self.item,
 			"qty":self.qty_confirmation,
 			"effDate":effDate,
 			"rmks":self.name,
+			"nbr":request_number,
 			"siteFrom":default_site,
 			"locFrom":self.locationsource,
 			"lotserFrom":self.lotserial,
