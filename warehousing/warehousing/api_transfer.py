@@ -35,7 +35,7 @@ def transfer_submit_to_qad(details):
             "ptPart":data.item,
             "qty":data.qty_confirmation,
             "effDate":effDate,
-            "rmks":data.name,
+            "rmks":data.others_link,
             "nbr": request_number,
             "siteFrom":default_site,
             "locFrom":data.locationsource,
