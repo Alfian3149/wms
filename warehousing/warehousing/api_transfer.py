@@ -17,16 +17,11 @@ def transfer_submit_to_qad(details):
         return data
 
     default_site = frappe.db.get_single_value("Material Incoming Control", "default_site")
-    #api_transfer = frappe.call("warehousing.warehousing.api_transfer.transfer_submit_detail_task", details=details, ref_doctype="Warehouse Task Detail", doc_name=self.name, wsa=wsa)
 
     doc = frappe.get_doc("Warehouse Task", doc_name)
     
     details = []
     for data in doc.warehouse_task_detail:
-        request_number = ""
-        if doc.task_type == "Picking" : 
-                request_number = frappe.db.get_value("Item Picklist Summary",  {'child_name': data.others_link}, 'request_number')
-
         effDate = str(getdate(nowdate()))
         if data.execution_time: 
             effDate = str(getdate(data.execution_time))
@@ -35,8 +30,7 @@ def transfer_submit_to_qad(details):
             "ptPart":data.item,
             "qty":data.qty_confirmation,
             "effDate":effDate,
-            "rmks":data.others_link,
-            "nbr": request_number,
+            "rmks":data.name,
             "siteFrom":default_site,
             "locFrom":data.locationsource,
             "lotserFrom":data.lotserial,
