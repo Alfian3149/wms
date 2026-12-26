@@ -21,7 +21,7 @@ class WarehouseTaskDetail(Document):
 		request_number = ""
 		if self.parent:
 			task_type = frappe.db.get_value("Warehouse Task", self.parent, "task_type")
-			if task_type == "Picking":
+			if task_type == "Picking" or task_type == "Return Rack" or task_type == "Return Supplier":
 				request_number = frappe.db.get_value("Item Picklist Summary", {'child_name': self.others_link}, "request_number")
 
 		details.append({
