@@ -440,7 +440,7 @@ def get_physical_verification_task(status, user):
     return tasks
 
 @frappe.whitelist()
-def get_outstanding_physical_verification_tasks(user):
+def get_outstanding_physical_verification_tasks(user=None):
     today = nowdate()
     one_week_ago = add_days(today, -7)
     user_roles = frappe.get_roles(user)
